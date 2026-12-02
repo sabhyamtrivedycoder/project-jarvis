@@ -1,34 +1,32 @@
 # J.A.R.V.I.S. desktop assistant
 
-A local Python command service paired with a Next.js HUD. The interface can use browser speech recognition (Chrome/Edge support varies), and speech replies use the browser's built-in speech synthesis. Commands and telemetry stay on your computer; no AI provider key or cloud connection is configured.
+A local Python command service paired with a TypeScript/Next.js HUD. The interface can use browser speech recognition (Chrome/Edge support varies), and speech replies use the browser's built-in speech synthesis. Commands and telemetry stay on your computer; no AI provider key or cloud connection is configured.
 
 ## Requirements
 
 - Python 3.10 or newer
-- Node.js 18.17 or newer and npm
+- Node.js 20.9 or newer and npm
 - Optional microphone permission in a browser with Web Speech API support
 
-## Start the backend (PowerShell)
+## Start the backend on Windows (PowerShell)
 
 ```powershell
 cd .\backend
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m uvicorn jarvis_server:app --reload --host 127.0.0.1 --port 8000
+.\setup_backend.ps1
+.\start_backend.ps1
 ```
 
-If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process Bypass` in that terminal, then activate again.
+The backend is deliberately bound to `127.0.0.1` only. Its REST API, WebSocket, and interactive API docs are at `http://127.0.0.1:8000`, `ws://127.0.0.1:8000/ws`, and `http://127.0.0.1:8000/docs` while it is running.
 
 ## Start the HUD (second terminal)
 
 ```powershell
 cd .\frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>. Keep the backend terminal running for desktop commands and live telemetry.
+Open <http://localhost:3000>. Keep the backend terminal running for desktop commands and live telemetry. The published GitHub Pages HUD can also talk to this local backend; your browser may ask to allow the page to connect to a local network service.
 
 ## Included commands
 
@@ -44,7 +42,7 @@ App launching uses a fixed allowlist. The assistant does not execute arbitrary c
 
 ## Configuration
 
-Set `NEXT_PUBLIC_JARVIS_API` before starting the frontend to change the backend URL. `JARVIS_ALLOWED_ORIGINS` can override the comma-separated CORS origin list, for example `http://localhost:3000,http://127.0.0.1:3000`.
+Set `NEXT_PUBLIC_JARVIS_API` before building the frontend to change the backend URL. `JARVIS_ALLOWED_ORIGINS` can override the comma-separated CORS origin list. The default allows local development and the published site origin `https://sabhyamtrivedycoder.github.io`.
 
 ## Optional Python microphone mode
 
